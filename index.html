@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRON WILL | Elite Fitness Coaching</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&family=Rajdhani:wght@300;500;700&display=swap');
+        
+        :root {
+            --neon-blue: #00f3ff;
+            --deep-navy: #0a0e17;
+            --carbon: #111625;
+        }
+
+        body {
+            background-color: var(--deep-navy);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0e17; }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon-blue); }
+
+        .hero-text {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.1);
+            color: transparent;
+            position: relative;
+        }
+        
+        .hero-text::before {
+            content: attr(data-text);
+            position: absolute;
+            color: var(--neon-blue);
+            width: 0;
+            overflow: hidden;
+            border-right: 4px solid var(--neon-blue);
+            white-space: nowrap;
+            animation: fillText 4s linear forwards;
+        }
+
+        @keyframes fillText {
+            to { width: 100%; border-right: 0px; color: #fff; text-shadow: 0 0 20px var(--neon-blue); }
+        }
+
+        .glitch-card {
+            background: linear-gradient(145deg, #111625 0%, #0a0e17 100%);
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glitch-card:hover {
+            border-color: var(--neon-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .cta-btn {
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 100%;
+            background: var(--neon-blue);
+            z-index: -1;
+            transition: width 0.3s ease-out;
+            skew: -15deg;
+        }
+
+        .cta-btn:hover {
+            color: #000;
+        }
+
+        .cta-btn:hover::before {
+            width: 100%;
+        }
+
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+        }
+
+        /* Mobile Menu */
+        #mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-black">
+    <div class="noise"></div>
+
+    <!-- Nav -->
+    <nav class="fixed w-full z-50 px-6 md:px-8 py-6 flex justify-between items-center backdrop-blur-md border-b border-white/5 bg-[#0a0e17]/80">
+        <a href="#" class="text-2xl font-bold tracking-widest text-cyan-400 z-50">IRON<span class="text-white">WILL</span></a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex gap-8 text-sm font-medium tracking-wide items-center">
+            <a href="#about" class="hover:text-cyan-400 transition-colors">O MNĚ</a>
+            <a href="#program" class="hover:text-cyan-400 transition-colors">PROGRAMY</a>
+            <a href="#results" class="hover:text-cyan-400 transition-colors">VÝSLEDKY</a>
+            <a href="#contact" class="px-6 py-2 border border-white/20 hover:border-cyan-400 hover:text-cyan-400 transition-all text-sm uppercase tracking-wider">Spolupráce</a>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button id="menu-btn" class="md:hidden z-50 text-white focus:outline-none">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-[#0a0e17] z-40 flex flex-col items-center justify-center gap-8 text-xl">
+            <a href="#about" class="mobile-link hover:text-cyan-400">O MNĚ</a>
+            <a href="#program" class="mobile-link hover:text-cyan-400">PROGRAMY</a>
+            <a href="#results" class="mobile-link hover:text-cyan-400">VÝSLEDKY</a>
+            <a href="#contact" class="mobile-link px-8 py-3 border border-cyan-400 text-cyan-400">ZAČÍT SPOLUPRÁCI</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center relative overflow-hidden pt-20">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-20 filter grayscale contrast-125"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-[#0a0e17]/50 to-[#0a0e17]"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="text-cyan-400 tracking-[0.5em] text-sm mb-4 animate-pulse">ELITE PERFORMANCE SYSTEM</div>
+                <h1 class="text-5xl md:text-8xl font-bold leading-tight mb-8">
+                    TVOJE TĚLO<br>
+                    <span class="hero-text" data-text="TVŮJ STROJ">TVŮJ STROJ</span>
+                </h1>
+                <p class="text-gray-400 text-lg max-w-md mb-10 leading-relaxed">
+                    Přestaň cvičit náhodně. Začni trénovat systematicky. 
+                    Vědecký přístup, brutální disciplína, reálné výsledky.
+                </p>
+                <a href="#program" class="cta-btn px-10 py-4 font-bold tracking-widest uppercase inline-block">ZAČÍT TRANSFORMACI</a>
+            </div>
+            
+            <div class="hidden md:flex justify-center relative">
+                <div class="w-64 h-96 border border-cyan-500/30 relative anim-box">
+                    <div class="absolute -top-4 -right-4 w-20 h-20 border-t-2 border-r-2 border-cyan-400"></div>
+                    <div class="absolute -bottom-4 -left-4 w-20 h-20 border-b-2 border-l-2 border-cyan-400"></div>
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover filter grayscale opacity-80 mix-blend-luminosity">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative bg-[#0d121d]">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070&auto=format&fit=crop" class="w-full grayscale hover:grayscale-0 transition-all duration-700 border border-white/10">
+                <div class="absolute -bottom-6 -right-6 w-full h-full border border-cyan-500/20 -z-10"></div>
+            </div>
+            <div>
+                <h2 class="text-4xl font-bold mb-6">NEJSEM TVŮJ <span class="text-cyan-400">KAMARÁD</span></h2>
+                <h3 class="text-xl text-gray-400 mb-8">JSEM ARCHITEKT TVOJÍ BOLESTI A ÚSPĚCHU</h3>
+                <p class="text-gray-400 leading-relaxed mb-6">
+                    Zapomeň na influencerské bláboly. Můj přístup je založen na biomechanice, fyziologii a tvrdých datech.
+                    Trénoval jsem profesionální atlety, vojáky i manažery, kteří nemají čas na chyby.
+                </p>
+                <p class="text-gray-400 leading-relaxed mb-8">
+                    Neplatíš mi za čas v posilovně. Platíš mi za to, že tě donutím překročit hranice, o kterých sis myslel, že jsou konečné.
+                </p>
+                <div class="grid grid-cols-3 gap-4 border-t border-white/10 pt-8">
+                    <div>
+                        <div class="text-3xl font-bold text-white">12+</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-widest">Let praxe</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-white">500+</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-widest">Klientů</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-white">100%</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-widest">Result rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs -->
+    <section id="program" class="py-32 relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <h2 class="text-4xl md:text-5xl font-bold">VYBER SI <span class="text-cyan-400">PROTOKOL</span></h2>
+                <p class="text-gray-500 max-w-md text-right md:text-left">Každý plán je modulární systém. Přizpůsobím ho tvé biomechanice a cílům.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glitch-card p-8 group flex flex-col h-full">
+                    <div class="text-cyan-400 text-6xl mb-6 opacity-20 font-bold group-hover:opacity-100 transition-opacity">01</div>
+                    <h3 class="text-2xl font-bold mb-4">HYPERTROPHY</h3>
+                    <p class="text-gray-400 text-sm mb-8 leading-relaxed flex-grow">
+                        Maximalizace svalového objemu pomocí periodizace. Zaměřeno na estetiku a symetrii.
+                    </p>
+                    <ul class="text-sm text-gray-300 space-y-3 mb-8 border-t border-white/5 pt-6">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-cyan-400"></span> 4-5x týdně</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-cyan-400"></span> Jídelníček na míru</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-cyan-400"></span> Video analýza</li>
+                    </ul>
+                    <a href="#contact" onclick="selectProgram('Hypertrophy')" class="text-center w-full py-3 border border-white/20 hover:bg-cyan-400 hover:text-black hover:border-cyan-400 transition-all uppercase text-xs font-bold tracking-widest">Zvolit Program</a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glitch-card p-8 group relative bg-white/5 flex flex-col h-full">
+                    <div class="absolute top-0 right-0 bg-cyan-500 text-black text-[10px] font-bold px-3 py-1 tracking-widest">POPULAR</div>
+                    <div class="text-cyan-400 text-6xl mb-6 opacity-20 font-bold group-hover:opacity-100 transition-opacity">02</div>
+                    <h3 class="text-2xl font-bold mb-4">ATHLETE</h3>
+                    <p class="text-gray-400 text-sm mb-8 leading-relaxed flex-grow">
+                        Funkční síla, výbušnost a kondice. Trénuj jako profesionální sportovec.
+                    </p>
+                    <ul class="text-sm text-gray-300 space-y-3 mb-8 border-t border-white/5 pt-6">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-cyan-400"></span> 3-4x týdně</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-cyan-400"></span> Plyometrie & Sprinty</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-cyan-400"></span> Mobility rutiny</li>
+                    </ul>
+                    <a href="#contact" onclick="selectProgram('Athlete')" class="text-center w-full py-3 bg-cyan-400 text-black font-bold uppercase text-xs tracking-widest hover:bg-white transition-colors">Zvolit Program</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glitch-card p-8 group flex flex-col h-full">
+                    <div class="text-cyan-400 text-6xl mb-6 opacity-20 font-bold group-hover:opacity-100 transition-opacity">03</div>
+                    <h3 class="text-2xl font-bold mb-4">RECOMP</h3>
+                    <p class="text-gray-400 text-sm mb-8 leading-relaxed flex-grow">
+                        Redukce tuku při zachování svalové hmoty. Extrémní důraz na kalorickou matematiku.
+                    </p>
+                    <ul class="text-sm text-gray-300 space-y-3 mb-8 border-t border-white/5 pt-6">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-cyan-400"></span> Flexibilní frekvence</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-cyan-400"></span> Carb cycling</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-cyan-400"></span> Týdenní check-in</li>
+                    </ul>
+                    <a href="#contact" onclick="selectProgram('Recomp')" class="text-center w-full py-3 border border-white/20 hover:bg-cyan-400 hover:text-black hover:border-cyan-400 transition-all uppercase text-xs font-bold tracking-widest">Zvolit Program</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="py-24 bg-[#0a0e17] border-y border-white/5">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-16 text-center">DŮKAZY MÍSTO <span class="text-cyan-400">SLIBŮ</span></h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Result 1 -->
+                <div class="relative group overflow-hidden border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=2070&auto=format&fit=crop" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent">
+                        <div class="text-cyan-400 font-bold text-xl">MICHAL K.</div>
+                        <div class="text-sm text-gray-300">-15kg Tuku | +5kg Svalů | 6 Měsíců</div>
+                    </div>
+                </div>
+                <!-- Result 2 -->
+                <div class="relative group overflow-hidden border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?q=80&w=2069&auto=format&fit=crop" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent">
+                        <div class="text-cyan-400 font-bold text-xl">DAVID P.</div>
+                        <div class="text-sm text-gray-300">Příprava na sezónu | Zvýšení síly o 40%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 relative">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="bg-[#111625] border border-cyan-500/30 p-8 md:p-12 relative overflow-hidden">
+                <!-- Decoration -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                <h2 class="text-3xl md:text-5xl font-bold mb-8 text-center">ZAHAJ <span class="text-cyan-400">PROTOKOL</span></h2>
+                <p class="text-center text-gray-400 mb-12">Vyplň formulář. Pokud to myslíš vážně, ozvu se ti do 24 hodin.</p>
+
+                <form class="space-y-6" onsubmit="event.preventDefault(); alert('Formulář odeslán. Ozvu se brzy.');">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Jméno</label>
+                            <input type="text" class="w-full bg-[#0a0e17] border border-white/10 p-4 focus:border-cyan-400 focus:outline-none transition-colors text-white" placeholder="JAN NOVÁK">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Email</label>
+                            <input type="email" class="w-full bg-[#0a0e17] border border-white/10 p-4 focus:border-cyan-400 focus:outline-none transition-colors text-white" placeholder="JAN@EMAIL.CZ">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Preferovaný program</label>
+                        <select id="program-select" class="w-full bg-[#0a0e17] border border-white/10 p-4 focus:border-cyan-400 focus:outline-none transition-colors text-white appearance-none">
+                            <option>Nezvoleno / Poradit</option>
+                            <option value="Hypertrophy">HYPERTROPHY (Objem)</option>
+                            <option value="Athlete">ATHLETE (Výkon)</option>
+                            <option value="Recomp">RECOMP (Redukce)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Cíl / Zpráva</label>
+                        <textarea rows="4" class="w-full bg-[#0a0e17] border border-white/10 p-4 focus:border-cyan-400 focus:outline-none transition-colors text-white" placeholder="Chci změnit svůj život..."></textarea>
+                    </div>
+
+                    <button type="submit" class="cta-btn w-full py-5 font-bold tracking-[0.2em] uppercase text-lg">ODESLAT PŘIHLÁŠKU</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-white/10 text-center relative z-10">
+        <div class="text-cyan-500 text-3xl font-bold mb-4 tracking-tighter">IRON WILL</div>
+        <div class="flex justify-center gap-6 mb-8">
+            <a href="#" class="text-gray-500 hover:text-white transition-colors">INSTAGRAM</a>
+            <a href="#" class="text-gray-500 hover:text-white transition-colors">YOUTUBE</a>
+            <a href="#" class="text-gray-500 hover:text-white transition-colors">EMAIL</a>
+        </div>
+        <p class="text-gray-600 text-xs tracking-widest">© 2026 ELITE COACHING SYSTEMS. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            // Toggle hamburger/close icon logic here if needed
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // Program Selection Logic
+        function selectProgram(prog) {
+            const select = document.getElementById('program-select');
+            select.value = prog;
+        }
+
+        // Animations
+        gsap.from("h1", {
+            duration: 1.5,
+            y: 100,
+            opacity: 0,
+            ease: "power4.out"
+        });
+
+        gsap.utils.toArray('section').forEach(section => {
+            gsap.from(section.children, {
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 80%",
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power3.out"
+            });
+        });
+    </script>
+</body>
+</html>
